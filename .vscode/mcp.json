@@ -1,0 +1,12 @@
+{
+  "servers": {
+    "design-md": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@webdesignhot/design-md-mcp"
+      ]
+    }
+  }
+}
