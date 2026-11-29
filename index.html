@@ -666,9 +666,6 @@ applyFilters();
 <script>
 (function(){
  const card=document.getElementById("agentCard"),launch=document.getElementById("agentLaunch"),messages=document.getElementById("agentMessages"),input=document.getElementById("agentInput");
- const SUPABASE_URL='https://mctdxosyqqscehbtbnuh.supabase.co';
- const SUPABASE_KEY='sb_publishable_BsKEf2o7SALtclC8fFjxpA_rOOoz4FE';
- const history=[];
  function openAgent(){card.hidden=false;launch.hidden=true;input.focus()} function closeAgent(){card.hidden=true;launch.hidden=false}
  launch.addEventListener("click",openAgent);document.getElementById("agentClose").addEventListener("click",closeAgent);
  function add(text,who){const d=document.createElement("div");d.className="agent-msg "+who;d.textContent=text;messages.appendChild(d);messages.scrollTop=messages.scrollHeight}
@@ -676,36 +673,36 @@ applyFilters();
    const source=document.querySelector(".telegram-qr img");
    if(!source){add("QR अभी उपलब्ध नहीं है। पेज के Telegram संपर्क सेक्शन को देखें।","bot");return;}
    const wrap=document.createElement("div");wrap.className="agent-msg bot";
-   const label=document.createElement("p");label.textContent="Telegram संपर्क QR कोड";
+   const label=document.createElement("p");label.textContent="यह Telegram QR है। इसे दूसरे फोन से स्कैन करें; Telegram खुलेगा। फिर अपनी जरूरत और चुनी हुई सर्विस लिखकर खुद संदेश भेजें।";
    const img=document.createElement("img");img.src=source.src;img.alt="Telegram संपर्क QR कोड";img.style.cssText="display:block;width:min(220px,100%);height:auto;background:#fff;padding:8px;border-radius:12px;margin-top:8px";
    wrap.append(label,img);messages.appendChild(wrap);messages.scrollTop=messages.scrollHeight;
  }
- async function send(q){
-   q=q.trim();if(!q)return;
-   input.disabled=true;const form=document.getElementById("agentForm");const button=form.querySelector("button");button.disabled=true;
-   add(q,"user");history.push({role:"user",parts:[{text:q}]});
-   const pending=document.createElement("div");pending.className="agent-msg bot";pending.textContent="Gemini जवाब लिख रहा है…";messages.appendChild(pending);messages.scrollTop=messages.scrollHeight;
-   try{
-     const response=await fetch(SUPABASE_URL+"/functions/v1/gemini-chat",{
-       method:"POST",
-       headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY},
-       body:JSON.stringify({contents:history.slice(-12)})
-     });
-     const data=await response.json().catch(()=>({}));
-     if(!response.ok)throw new Error(data.error||"Gemini अभी उपलब्ध नहीं है।");
-     const reply=String(data.reply||"").trim();
-     if(!reply)throw new Error("Gemini से खाली जवाब मिला।");
-     history.push({role:"model",parts:[{text:reply}]});
-     pending.textContent=reply;
-   }catch(error){
-     pending.textContent=(error.message||"Gemini से कनेक्शन नहीं हो पाया।")+" अभी AI सेवा चालू नहीं हुई हो सकती।";
-   }finally{
-     input.disabled=false;button.disabled=false;input.focus();messages.scrollTop=messages.scrollHeight;
-   }
-   if(/qr|telegram|टेलीग्राम|ऑर्डर|order|मैसेज|संदेश|contact|संपर्क/i.test(q))showQr();
+ function answer(q){
+ const t=q.toLowerCase().trim();
+ if(/^(hi|hello|hey|नमस्ते|नमस्कार|हेलो|हाय)/.test(t))
+  return "नमस्ते! 😊 Prime Digital Services में स्वागत है। मैं आपको सर्विस चुनने, कीमत समझने और Telegram से ऑर्डर देने में मदद करूँगा।";
+ if(/पैसा|payment|पेमेंट|कट गया|debit|pending|अटक|transaction|ट्रांजैक्शन/.test(t))
+  return "भुगतान में समस्या हो तो पहले अपने UPI ऐप में Transaction Status देखें और UTR/Reference ID संभालें। तुरंत दोबारा भुगतान न करें। सहायता के लिए Telegram QR स्कैन करके हमें खुद संदेश भेजें। मैं भुगतान की स्थिति सीधे नहीं देख सकता।";
+ if(/refund|रिफंड|वापस|पैसे लौट/.test(t))
+  return "रिफंड की समय-सीमा बैंक और भुगतान माध्यम पर निर्भर करती है। भुगतान का UTR/Reference ID संभालें और Telegram QR स्कैन करके अपनी समस्या हमें संदेश में बताएँ। बिना जाँच के निश्चित तारीख का वादा नहीं किया जा सकता।";
+ if(/order|ऑर्डर|बुक|काम कैसे|आर्डर|शुरू कर/.test(t))
+  return "ऑर्डर देना आसान है:\n1. Services सेक्शन में अपनी जरूरत की सर्विस चुनें।\n2. कार्ड पर दी गई कीमत देख लें।\n3. उसी कार्ड में Telegram ऑर्डर लिंक दबाएँ या मुझसे QR दिखाने को कहें।\n4. QR स्कैन करके Telegram पर खुद संदेश भेजें।\n5. संदेश में सर्विस का नाम और काम की जरूरी जानकारी लिखें।\nहम पहले काम और कीमत की पुष्टि करेंगे।";
+ if(/qr|telegram|टेलीग्राम|संदेश|मैसेज|contact|संपर्क/.test(t))
+  return "Telegram पर खुद संदेश भेजने के लिए नीचे QR दिखा रहा हूँ। इसे स्कैन करें, Telegram खोलें और अपनी सर्विस का नाम व काम की जानकारी लिखकर संदेश भेजें।";
+ if(/कीमत|price|cost|चार्ज|rate|कितने रुपये|कितना लगेगा/.test(t))
+  return "हर सर्विस की कीमत उसके सर्विस कार्ड पर लिखी है। Services सेक्शन में सर्विस खोजें और कीमत देखकर उसी कार्ड का Telegram ऑर्डर लिंक दबाएँ। किसी अतिरिक्त काम या शुल्क की जरूरत होगी तो पहले आपसे पुष्टि की जाएगी।";
+ if(/कौन.?सी सर्विस|services|सेवाएं|सेवा.?एं|क्या.?क्या काम|क्या काम/.test(t))
+  return "Services सेक्शन में उपलब्ध काम देखें। Search बॉक्स या Category Filter से अपनी जरूरत की सर्विस खोजें। सर्विस कार्ड पर कीमत और Telegram ऑर्डर लिंक दोनों मिलेंगे।";
+ if(/समय|कब तक|delivery|डिलीवरी|कितनी देर/.test(t))
+  return "डिलीवरी का समय काम की जटिलता और जरूरी जानकारी मिलने पर निर्भर करेगा। Telegram पर काम की जानकारी भेजें; समय शुरू करने से पहले बता दिया जाएगा।";
+ if(/human|इंसान|व्यक्ति|agent|शिकायत|complaint|समस्या|help|मदद/.test(t))
+  return "मैं सामान्य सवालों में मदद कर सकता हूँ। किसी खास ऑर्डर या शिकायत के लिए Telegram QR स्कैन करके हमें खुद संदेश भेजें। कृपया OTP, UPI PIN या पासवर्ड साझा न करें।";
+ if(/धन्यवाद|शुक्रिया|thanks|thank you/.test(t))
+  return "आपका स्वागत है! 😊 Prime Digital Services इस्तेमाल करने के लिए धन्यवाद।";
+ return "मैं सर्विस, कीमत, ऑर्डर करने का तरीका, Telegram QR, भुगतान सहायता और डिलीवरी से जुड़े सामान्य सवालों में मदद कर सकता हूँ। इनमें से क्या जानना चाहेंगे?";
  }
- document.getElementById("agentForm").addEventListener("submit",e=>{e.preventDefault();const q=input.value;input.value="";send(q)});
- document.querySelectorAll("[data-ask]").forEach(b=>b.addEventListener("click",()=>send(b.dataset.ask)));
+ function send(q){q=q.trim();if(!q)return;add(q,"user");const a=answer(q);add(a,"bot");if(/qr|telegram|टेलीग्राम|ऑर्डर|order|मैसेज|संदेश|contact|संपर्क/i.test(q))showQr();}
+ document.getElementById("agentForm").addEventListener("submit",e=>{e.preventDefault();send(input.value);input.value=""});document.querySelectorAll("[data-ask]").forEach(b=>b.addEventListener("click",()=>send(b.dataset.ask)));
 })();
 </script>
 
