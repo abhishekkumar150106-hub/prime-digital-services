@@ -21,6 +21,7 @@
     .assistant{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px;border-radius:20px;background:linear-gradient(110deg,#142b49,#102039);border:1px solid #355071}.assistant p{color:var(--muted);margin:5px 0 0}.tag{font-size:12px;color:#b9d7ff;border:1px solid #38577c;border-radius:99px;padding:5px 9px;white-space:nowrap}
     footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:13px}.foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
     @media(max-width:760px){.hero{grid-template-columns:1fr;padding:58px 0 42px}.grid{grid-template-columns:1fr 1fr}.trust{grid-template-columns:1fr}.navlinks{gap:12px}.navlinks a:nth-child(2){display:none}.assistant{align-items:flex-start;flex-direction:column}}
+    .service-tools{display:flex;gap:12px;align-items:center;margin:0 0 18px;flex-wrap:wrap}.service-tools input{flex:1;min-width:220px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#0b192d;color:var(--text);font:inherit}.service-tools input:focus{outline:2px solid var(--blue);outline-offset:2px}.empty{display:none;color:var(--muted);padding:18px;border:1px dashed var(--line);border-radius:12px}.language-list{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.language-list span{padding:7px 11px;border:1px solid var(--line);border-radius:99px;background:#0e1c31;color:#d7e5f7;font-size:13px}.fineprint{font-size:12px!important;color:#8fa4bf!important;margin-top:12px!important}
     @media(max-width:480px){.grid{grid-template-columns:1fr}.nav{align-items:flex-start}.navlinks{font-size:12px;gap:10px}.hero p{font-size:16px}}
   </style>
 </head>
@@ -49,14 +50,15 @@
   <section id="services">
     <div class="wrap">
       <div class="section-head"><h2>हमारी डिजिटल सेवाएँ</h2><p>यह शुरुआती सेवा सूची है। किसी सेवा की उपलब्धता और कीमत की पुष्टि ऑर्डर से पहले की जाएगी।</p></div>
-      <div class="grid">
+      <div class="service-tools"><input id="serviceSearch" type="search" placeholder="सेवा खोजें… जैसे Excel, फॉर्म, डिजाइन" aria-label="सेवा खोजें"><span id="serviceCount" class="tag">6 सेवाएँ</span></div>
+      <div class="grid" id="serviceGrid">
         <article class="service"><div class="symbol">🧾</div><h3>ऑनलाइन फॉर्म सहायता</h3><p>फॉर्म भरने की प्रक्रिया और ज़रूरी जानकारी समझने में सहायता।</p></article>
         <article class="service"><div class="symbol">💻</div><h3>डॉक्यूमेंट वर्क</h3><p>डिजिटल दस्तावेज़ तैयार करने और व्यवस्थित करने में सहायता।</p></article>
         <article class="service"><div class="symbol">📊</div><h3>Excel व डेटा कार्य</h3><p>बेसिक स्प्रेडशीट, डेटा एंट्री और डेटा व्यवस्थित करने का काम।</p></article>
         <article class="service"><div class="symbol">🎨</div><h3>डिज़ाइन सहायता</h3><p>साधारण पोस्टर, बैनर और डिजिटल क्रिएटिव तैयार करने में मदद।</p></article>
         <article class="service"><div class="symbol">🌐</div><h3>वेबसाइट सहायता</h3><p>वेबसाइट की बेसिक जानकारी, सामग्री और अपडेट में सहायता।</p></article>
         <article class="service"><div class="symbol">🤖</div><h3>AI टूल सहायता</h3><p>उपयोगी AI टूल चुनने और उन्हें सही तरीके से इस्तेमाल करने की जानकारी।</p></article>
-      </div>
+      </div><p id="noServices" class="empty">इस नाम की सेवा नहीं मिली। दूसरा शब्द खोजें।</p>
     </div>
   </section>
   <section id="assistant">
@@ -65,6 +67,11 @@
         <div><span class="tag">आने वाला फीचर</span><h2 style="margin:12px 0 0">Prime AI Assistant</h2><p>AI सहायक पर काम जारी है। अभी यह वेबसाइट किसी AI सेवा से जुड़ी होने का दावा नहीं करती।</p></div>
         <span class="btn" aria-disabled="true">जल्द उपलब्ध होगा</span>
       </div>
+    </div>
+  </section>
+  <section id="languages">
+    <div class="wrap">
+      <div class="section-head"><h2>AI Assistant की भाषा योजना</h2><p>AI सहायक के लिए इन 15 भाषाओं को प्राथमिकता दी जाएगी। सभी भाषाओं की सुविधा चालू होने पर ही उपलब्धता की पुष्टि की जाएगी।</p><div class="language-list"><span>हिन्दी</span><span>English</span><span>मराठी</span><span>اردو</span><span>বাংলা</span><span>தமிழ்</span><span>తెలుగు</span><span>ગુજરાતી</span><span>ਪੰਜਾਬੀ</span><span>ಕನ್ನಡ</span><span>മലയാളം</span><span>العربية</span><span>Español</span><span>Français</span><span>Português</span></div><p class="fineprint">भाषा सूची नियोजित है; यह अभी सक्रिय AI अनुवाद या चैट सुविधा नहीं है।</p></div>
     </div>
   </section>
   <section>
@@ -84,6 +91,17 @@
     </div>
   </section>
   <footer><div class="wrap foot"><span>© <span id="year"></span> Prime Digital Services</span><span>साफ जानकारी और भरोसेमंद सेवा।</span></div></footer>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const search = document.getElementById("serviceSearch");
+    const cards = [...document.querySelectorAll("#serviceGrid .service")];
+    const count = document.getElementById("serviceCount");
+    const empty = document.getElementById("noServices");
+    search.addEventListener("input", () => {
+      const q = search.value.trim().toLocaleLowerCase("hi"); let visible = 0;
+      cards.forEach(card => { const match = card.textContent.toLocaleLowerCase("hi").includes(q); card.hidden = !match; if(match) visible++; });
+      count.textContent = visible + " / " + cards.length + " सेवाएँ"; empty.style.display = visible ? "none" : "block";
+    });
+  </script>
 </body>
 </html>
