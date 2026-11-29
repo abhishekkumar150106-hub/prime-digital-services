@@ -21,7 +21,7 @@
     .assistant{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px;border-radius:20px;background:linear-gradient(110deg,#142b49,#102039);border:1px solid #355071}.assistant p{color:var(--muted);margin:5px 0 0}.tag{font-size:12px;color:#b9d7ff;border:1px solid #38577c;border-radius:99px;padding:5px 9px;white-space:nowrap}
     footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:13px}.foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
     @media(max-width:760px){.hero{grid-template-columns:1fr;padding:58px 0 42px}.grid{grid-template-columns:1fr 1fr}.trust{grid-template-columns:1fr}.navlinks{gap:12px}.navlinks a:nth-child(2){display:none}.assistant{align-items:flex-start;flex-direction:column}}
-    .service-tools{display:flex;gap:12px;align-items:center;margin:0 0 18px;flex-wrap:wrap}.service-tools input{flex:1;min-width:220px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#0b192d;color:var(--text);font:inherit}.service-tools input:focus{outline:2px solid var(--blue);outline-offset:2px}.empty{display:none;color:var(--muted);padding:18px;border:1px dashed var(--line);border-radius:12px}.language-list{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.language-list span{padding:7px 11px;border:1px solid var(--line);border-radius:99px;background:#0e1c31;color:#d7e5f7;font-size:13px}.fineprint{font-size:12px!important;color:#8fa4bf!important;margin-top:12px!important}
+    .service-tools{display:flex;gap:12px;align-items:center;margin:0 0 18px;flex-wrap:wrap}.service-tools input{flex:1;min-width:220px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#0b192d;color:var(--text);font:inherit}.service-tools input:focus{outline:2px solid var(--blue);outline-offset:2px}.empty{display:none;color:var(--muted);padding:18px;border:1px dashed var(--line);border-radius:12px}.language-list{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.language-list span{padding:7px 11px;border:1px solid var(--line);border-radius:99px;background:#0e1c31;color:#d7e5f7;font-size:13px}.fineprint{font-size:12px!important;color:#8fa4bf!important;margin-top:12px!important}.faq-list{display:grid;gap:12px}.faq-list details{background:#0e1c31;border:1px solid var(--line);border-radius:14px;padding:16px 18px}.faq-list summary{cursor:pointer;font-weight:700}.faq-list details p{color:var(--muted);margin:10px 0 0;font-size:14px}
     @media(max-width:480px){.grid{grid-template-columns:1fr}.nav{align-items:flex-start}.navlinks{font-size:12px;gap:10px}.hero p{font-size:16px}}
   </style>
 </head>
@@ -29,7 +29,7 @@
   <header class="wrap">
     <nav class="nav" aria-label="मुख्य नेविगेशन">
       <a class="brand" href="#"><span>PRIME</span> DIGITAL SERVICES</a>
-      <div class="navlinks"><a href="#services">सेवाएँ</a><a href="#assistant">AI सहायक</a><a href="#contact">संपर्क</a></div>
+      <div class="navlinks"><a href="#services">सेवाएँ</a><a href="#assistant">AI सहायक</a><a href="#faq">FAQ</a><a href="#contact">संपर्क</a></div>
     </nav>
     <main>
       <div class="hero">
@@ -81,6 +81,17 @@
         <div class="info"><strong>स्पष्ट कीमत</strong><p>काम शुरू करने से पहले कीमत और शर्तें बताई जाएँगी।</p></div>
         <div class="info"><strong>ईमानदार जानकारी</strong><p>नकली रिव्यू, झूठे वादे या बिना पुष्टि के दावे नहीं।</p></div>
         <div class="info"><strong>ऑर्डर अपडेट</strong><p>ऑर्डर और डिलीवरी की स्थिति उपलब्ध होने पर साफ बताई जाएगी।</p></div>
+      </div>
+    </div>
+  </section>
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head"><h2>अक्सर पूछे जाने वाले सवाल</h2><p>सेवा लेने से पहले ज़रूरी बातें जान लें।</p></div>
+      <div class="faq-list">
+        <details><summary>किसी सेवा का सही चार्ज कैसे पता चलेगा?</summary><p>काम की जानकारी मिलने के बाद कीमत पहले बताई जाएगी। आपकी सहमति के बिना काम शुरू नहीं किया जाएगा।</p></details>
+        <details><summary>क्या सभी सेवाएँ अभी उपलब्ध हैं?</summary><p>वेबसाइट पर दी गई सूची सेवाओं का परिचय है। हर काम की उपलब्धता Telegram पर पूछकर पक्की करें।</p></details>
+        <details><summary>काम पूरा होने में कितना समय लगेगा?</summary><p>समय काम की प्रकृति और ज़रूरी जानकारी मिलने पर निर्भर करेगा। शुरुआत से पहले अनुमानित समय बताया जाएगा।</p></details>
+        <details><summary>क्या वेबसाइट का AI Assistant अभी काम करता है?</summary><p>नहीं। AI Assistant अभी विकास की योजना में है और किसी AI सेवा से जुड़ा हुआ नहीं है।</p></details>
       </div>
     </div>
   </section>
