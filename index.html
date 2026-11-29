@@ -677,29 +677,43 @@ applyFilters();
    const img=document.createElement("img");img.src=source.src;img.alt="Telegram संपर्क QR कोड";img.style.cssText="display:block;width:min(220px,100%);height:auto;background:#fff;padding:8px;border-radius:12px;margin-top:8px";
    wrap.append(label,img);messages.appendChild(wrap);messages.scrollTop=messages.scrollHeight;
  }
+ function findService(q){
+   const cards=[...document.querySelectorAll('#serviceGrid .card')];
+   const t=q.toLocaleLowerCase('hi');
+   return cards.map(card=>({card,name:card.querySelector('h3')?.textContent.trim()||'',prices:[...card.querySelectorAll('.prices li')].map(li=>li.innerText.replace(/\\s+/g,' ').trim())}))
+    .filter(x=>x.name&&t.includes(x.name.toLocaleLowerCase('hi')))
+    .sort((a,b)=>b.name.length-a.name.length)[0]||null;
+ }
  function answer(q){
  const t=q.toLowerCase().trim();
+ const match=findService(q);
  if(/^(hi|hello|hey|नमस्ते|नमस्कार|हेलो|हाय)/.test(t))
-  return "नमस्ते! 😊 Prime Digital Services में स्वागत है। मैं आपको सर्विस चुनने, कीमत समझने और Telegram से ऑर्डर देने में मदद करूँगा।";
+  return "नमस्ते! 👋 मैं Prime Digital Services का website support agent हूँ। मैं उपलब्ध सेवाएँ खोजने, वेबसाइट पर दी गई कीमतें बताने और ऑर्डर फॉर्म तैयार करने में मदद कर सकता हूँ।";
+ if(match && /कीमत|price|cost|चार्ज|rate|कितने|कितना|रुपये|rupee/.test(t))
+  return match.name+" की वेबसाइट पर दी गई शुरुआती दरें: "+match.prices.join(" | ")+". अंतिम कीमत काम की जानकारी देखकर और आपकी मंज़ूरी से पहले बताई जाएगी।";
+ if(match)
+  return match.name+" सेवा मिल गई। वेबसाइट पर दी गई शुरुआती दरें: "+match.prices.join(" | ")+". इसे चुनने के लिए Services कार्ड का Order link दबाएँ या Order Form में यह सेवा चुनें।";
  if(/पैसा|payment|पेमेंट|कट गया|debit|pending|अटक|transaction|ट्रांजैक्शन/.test(t))
-  return "भुगतान में समस्या हो तो पहले अपने UPI ऐप में Transaction Status देखें और UTR/Reference ID संभालें। तुरंत दोबारा भुगतान न करें। सहायता के लिए Telegram QR स्कैन करके हमें खुद संदेश भेजें। मैं भुगतान की स्थिति सीधे नहीं देख सकता।";
+  return "भुगतान में समस्या हो तो पहले अपने UPI ऐप में Transaction Status देखें और UTR/Reference ID संभालें। तुरंत दोबारा भुगतान न करें। सहायता के लिए Telegram पर खुद संदेश भेजें। मैं भुगतान की स्थिति सीधे नहीं देख सकता।";
  if(/refund|रिफंड|वापस|पैसे लौट/.test(t))
-  return "रिफंड की समय-सीमा बैंक और भुगतान माध्यम पर निर्भर करती है। भुगतान का UTR/Reference ID संभालें और Telegram QR स्कैन करके अपनी समस्या हमें संदेश में बताएँ। बिना जाँच के निश्चित तारीख का वादा नहीं किया जा सकता।";
+  return "रिफंड की समय-सीमा बैंक और भुगतान माध्यम पर निर्भर करती है। UTR/Reference ID संभालें और Telegram पर अपनी समस्या भेजें। बिना जाँच के निश्चित तारीख का वादा नहीं किया जा सकता।";
  if(/order|ऑर्डर|बुक|काम कैसे|आर्डर|शुरू कर/.test(t))
-  return "ऑर्डर देना आसान है:\n1. Services सेक्शन में अपनी जरूरत की सर्विस चुनें।\n2. कार्ड पर दी गई कीमत देख लें।\n3. उसी कार्ड में Telegram ऑर्डर लिंक दबाएँ या मुझसे QR दिखाने को कहें।\n4. QR स्कैन करके Telegram पर खुद संदेश भेजें।\n5. संदेश में सर्विस का नाम और काम की जरूरी जानकारी लिखें।\nहम पहले काम और कीमत की पुष्टि करेंगे।";
+  return "ऑर्डर करने के लिए Services में अपनी सेवा चुनें और उसका Order on Telegram लिंक दबाएँ। या Order सेक्शन में फॉर्म भरें। वेबसाइट अकाउंट से Login और जरूरी जानकारी जमा करने के बाद टीम कीमत और समय की पुष्टि करेगी।";
  if(/qr|telegram|टेलीग्राम|संदेश|मैसेज|contact|संपर्क/.test(t))
-  return "Telegram पर खुद संदेश भेजने के लिए नीचे QR दिखा रहा हूँ। इसे स्कैन करें, Telegram खोलें और अपनी सर्विस का नाम व काम की जानकारी लिखकर संदेश भेजें।";
+  return "Telegram पर खुद संदेश भेजने के लिए QR दिखा रहा हूँ। QR स्कैन करें, Telegram खोलें और अपनी सर्विस का नाम व काम की जानकारी लिखकर संदेश भेजें।";
  if(/कीमत|price|cost|चार्ज|rate|कितने रुपये|कितना लगेगा/.test(t))
-  return "हर सर्विस की कीमत उसके सर्विस कार्ड पर लिखी है। Services सेक्शन में सर्विस खोजें और कीमत देखकर उसी कार्ड का Telegram ऑर्डर लिंक दबाएँ। किसी अतिरिक्त काम या शुल्क की जरूरत होगी तो पहले आपसे पुष्टि की जाएगी।";
- if(/कौन.?सी सर्विस|services|सेवाएं|सेवा.?एं|क्या.?क्या काम|क्या काम/.test(t))
-  return "Services सेक्शन में उपलब्ध काम देखें। Search बॉक्स या Category Filter से अपनी जरूरत की सर्विस खोजें। सर्विस कार्ड पर कीमत और Telegram ऑर्डर लिंक दोनों मिलेंगे।";
+  return "किसी खास सेवा की कीमत जानने के लिए उसका नाम लिखें—जैसे Resume Making price या PDF Compress की कीमत। मैं वेबसाइट के उसी सेवा कार्ड से शुरुआती दरें पढ़कर बताऊँगा।";
+ if(/कौन.?सी सर्विस|services|सेवाएं|सेवा.?एं|क्या.?क्या काम|क्या काम/.test(t)){
+  const names=[...document.querySelectorAll('#serviceGrid .card h3')].map(h=>h.textContent.trim()).filter(Boolean);
+  return "वेबसाइट पर उपलब्ध सेवाएँ: "+names.slice(0,18).join(", ")+(names.length>18?" और "+(names.length-18)+" अन्य सेवाएँ।":"।")+" किसी सेवा का नाम लिखें, मैं उसकी शुरुआती कीमत बता दूँगा।";
+ }
  if(/समय|कब तक|delivery|डिलीवरी|कितनी देर/.test(t))
-  return "डिलीवरी का समय काम की जटिलता और जरूरी जानकारी मिलने पर निर्भर करेगा। Telegram पर काम की जानकारी भेजें; समय शुरू करने से पहले बता दिया जाएगा।";
+  return "डिलीवरी का समय काम की जटिलता और जरूरी जानकारी मिलने पर निर्भर करेगा। ऑर्डर शुरू करने से पहले टीम समय की पुष्टि करेगी।";
  if(/human|इंसान|व्यक्ति|agent|शिकायत|complaint|समस्या|help|मदद/.test(t))
-  return "मैं सामान्य सवालों में मदद कर सकता हूँ। किसी खास ऑर्डर या शिकायत के लिए Telegram QR स्कैन करके हमें खुद संदेश भेजें। कृपया OTP, UPI PIN या पासवर्ड साझा न करें।";
+  return "मैं वेबसाइट की सेवाएँ खोजने, कीमतें पढ़ने और ऑर्डर प्रक्रिया समझाने में मदद कर सकता हूँ। किसी खास ऑर्डर या शिकायत के लिए Telegram पर खुद संदेश भेजें। OTP, UPI PIN या पासवर्ड साझा न करें।";
  if(/धन्यवाद|शुक्रिया|thanks|thank you/.test(t))
   return "आपका स्वागत है! 😊 Prime Digital Services इस्तेमाल करने के लिए धन्यवाद।";
- return "मैं सर्विस, कीमत, ऑर्डर करने का तरीका, Telegram QR, भुगतान सहायता और डिलीवरी से जुड़े सामान्य सवालों में मदद कर सकता हूँ। इनमें से क्या जानना चाहेंगे?";
+ return "मैं वेबसाइट की उपलब्ध सेवाओं और उनकी शुरुआती कीमतों से जानकारी दे सकता हूँ। किसी सेवा का नाम लिखें—जैसे Resume Making, PDF Compress या Excel Data Entry—या पूछें कि ऑर्डर कैसे करें।";
  }
  function send(q){q=q.trim();if(!q)return;add(q,"user");const a=answer(q);add(a,"bot");if(/qr|telegram|टेलीग्राम|ऑर्डर|order|मैसेज|संदेश|contact|संपर्क/i.test(q))showQr();}
  document.getElementById("agentForm").addEventListener("submit",e=>{e.preventDefault();send(input.value);input.value=""});document.querySelectorAll("[data-ask]").forEach(b=>b.addEventListener("click",()=>send(b.dataset.ask)));
