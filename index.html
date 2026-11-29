@@ -680,7 +680,7 @@ applyFilters();
  function findService(q){
    const cards=[...document.querySelectorAll('#serviceGrid .card')];
    const t=q.toLocaleLowerCase('hi');
-   return cards.map(card=>({card,name:card.querySelector('h3')?.textContent.trim()||'',prices:[...card.querySelectorAll('.prices li')].map(li=>li.innerText.replace(/\\s+/g,' ').trim())}))
+   return cards.map(card=>({card,name:card.querySelector('h3')?.textContent.trim()||'',prices:[...card.querySelectorAll('.prices li')].map(li=>li.innerText.replace(/\s+/g,' ').trim())}))
     .filter(x=>x.name&&t.includes(x.name.toLocaleLowerCase('hi')))
     .sort((a,b)=>b.name.length-a.name.length)[0]||null;
  }
