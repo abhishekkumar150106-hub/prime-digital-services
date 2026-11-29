@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "design-md": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@webdesignhot/design-md-mcp"
+      ]
+    }
+  }
+}
