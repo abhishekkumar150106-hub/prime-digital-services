@@ -1,7 +1,31 @@
--- Secure Admin-only customer directory for Prime Digital Services.
--- Apply this migration in the Supabase SQL Editor after the existing
--- public.is_pds_admin() function and public.admin_users setup are in place.
--- This function intentionally never returns password hashes or auth tokens.
+-- Prime Digital Services: secure admin directory setup.
+-- Run this entire migration in Supabase SQL Editor once.
+-- Then add only your own Auth user UUID to public.admin_users using SQL Editor.
+-- No password hashes, access tokens, or credentials are returned.
+
+create table if not exists public.admin_users (
+  user_id uuid primary key references auth.users (id) on delete cascade
+);
+
+alter table public.admin_users enable row level security;
+revoke all on table public.admin_users from public, anon, authenticated;
+
+create or replace function public.is_pds_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (
+    select 1
+    from public.admin_users as a
+    where a.user_id = auth.uid()
+  );
+$$;
+
+revoke all on function public.is_pds_admin() from public;
+grant execute on function public.is_pds_admin() to authenticated;
 
 create or replace function public.pds_admin_list_users()
 returns table (
@@ -30,5 +54,9 @@ $$;
 revoke all on function public.pds_admin_list_users() from public;
 grant execute on function public.pds_admin_list_users() to authenticated;
 
+comment on table public.admin_users is
+  'Private allowlist of Prime Digital Services admin user UUIDs. Managed only by database owner.';
+comment on function public.is_pds_admin() is
+  'Returns true only when the authenticated user UUID is in the private admin allowlist.';
 comment on function public.pds_admin_list_users() is
   'Returns at most 200 customer account identifiers and activity timestamps to authenticated PDS admins only; never returns passwords or tokens.';
