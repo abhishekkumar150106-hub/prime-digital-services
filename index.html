@@ -796,7 +796,29 @@ applyFilters();
   return "आपका स्वागत है! 😊 Prime Digital Services इस्तेमाल करने के लिए धन्यवाद।";
  return "मैं वेबसाइट की उपलब्ध सेवाओं और उनकी शुरुआती कीमतों से जानकारी दे सकता हूँ। किसी सेवा का नाम लिखें—जैसे Resume Making, PDF Compress या Excel Data Entry—या पूछें कि ऑर्डर कैसे करें।";
  }
- function send(q){q=q.trim();if(!q)return;add(q,"user");const a=answer(q);add(a,"bot");if(/qr|telegram|टेलीग्राम|ऑर्डर|order|मैसेज|संदेश|contact|संपर्क/i.test(q))showQr();}
+ async function send(q){
+  q=q.trim();if(!q)return;
+  add(q,"user");
+  const history=[...messages.querySelectorAll(".agent-msg")].slice(-8).map(el=>({
+    role:el.classList.contains("user")?"user":"assistant",
+    content:el.textContent.trim().slice(0,1200)
+  }));
+  let reply="";
+  try{
+    const response=await fetch("/.netlify/functions/prime-assist",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({messages:history})
+    });
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok||typeof data.answer!=="string"||!data.answer.trim())throw new Error("AI unavailable");
+    reply=data.answer.trim();
+  }catch{
+    reply=answer(q);
+  }
+  add(reply,"bot");
+  if(/qr|telegram|टेलीग्राम|ऑर्डर|order|मैसेज|संदेश|contact|संपर्क/i.test(q))showQr();
+}
  document.getElementById("agentForm").addEventListener("submit",e=>{e.preventDefault();send(input.value);input.value=""});document.querySelectorAll("[data-ask]").forEach(b=>b.addEventListener("click",()=>send(b.dataset.ask)));
 })();
 </script>
