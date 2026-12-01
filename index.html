@@ -181,6 +181,71 @@ a:not(.btn):not(.telegram-direct){color:var(--link)}a:not(.btn):not(.telegram-di
 @media(max-width:680px){nav{align-items:flex-start;flex-direction:column;padding:15px 0}.nav-links{gap:12px!important;justify-content:flex-start!important}.brand-mark{width:42px;height:42px}.payment-highlight{padding:18px}.payment-highlight:after{font-size:90px;right:10px}}
 </style>
 
+
+<style id="pds-design-polish">
+/* Calm, consistent visual system — presentation only; existing app behavior is untouched. */
+:root{--bg:#080f1d;--panel:#111d32;--text:#f4f7ff;--muted:#aab8ce;--mint:#54dfc2;--line:#293b57;--pds-primary:#5bc8f5;--pds-secondary:#8b7cf6}
+body{background-color:var(--bg);background-image:radial-gradient(ellipse at 12% 5%,rgba(48,133,184,.19),transparent 34%),radial-gradient(ellipse at 88% 28%,rgba(45,181,151,.12),transparent 30%),linear-gradient(145deg,#080f1d,#0c1930 55%,#080f1d);color:var(--text)}
+.wrap{width:min(1120px,92%)}
+header.wrap{position:relative;z-index:30}
+nav{gap:24px;padding:18px 0 16px}
+.nav-links{display:flex;align-items:center;gap:clamp(10px,1.6vw,22px);flex-wrap:wrap}
+.nav-links a{margin:0;padding:8px 2px;color:#bdc9dc;font-size:.91rem;font-weight:650;text-decoration:none;transition:color .18s ease}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--mint)}
+.brand-copy>b{letter-spacing:2px}
+.brand-copy>span{font-size:.73rem;font-weight:800;letter-spacing:1.7px}
+.brand-copy>small{margin-top:5px;color:#8fa2bd;font-size:.56rem;letter-spacing:1.25px}
+.hero{padding:clamp(44px,7vw,82px) 0 54px;gap:clamp(24px,4vw,48px)}
+.hero .tag{font-size:.75rem;letter-spacing:1.7px}
+.hero h1{max-width:680px;font-size:clamp(2.7rem,6vw,4.5rem);letter-spacing:-1.8px}
+.hero .lead{max-width:590px;line-height:1.8;color:#b8c5d8}
+.hero .btn{min-height:46px;padding:12px 18px;border-radius:12px}
+.visual-main{height:clamp(250px,31vw,350px);border-radius:24px}
+.visual-pair .photo-tile{position:relative;overflow:hidden;height:112px;border-radius:15px;background:#152944}
+.visual-pair .photo-tile img{height:100%;width:100%;object-fit:cover;opacity:.78}
+.visual-pair .photo-tile b{position:absolute;left:12px;bottom:10px;color:#fff;text-shadow:0 2px 10px #000;font-size:.85rem}
+.visual-stamp{border:1px solid rgba(255,255,255,.55);box-shadow:0 10px 28px #0005}
+section{padding:clamp(34px,5vw,54px) 0}
+section h2{letter-spacing:-.5px}
+section>p,.section-intro{max-width:760px;color:var(--muted);line-height:1.75}
+.card,.panel,.order-box,.filter-panel{box-shadow:0 12px 34px rgba(0,0,0,.13)}
+.card{border-radius:18px;background:linear-gradient(155deg,rgba(23,39,64,.98),rgba(15,26,45,.98));padding:22px;transition:transform .2s ease,border-color .2s ease,background .2s ease}
+.card:hover{transform:translateY(-3px);border-color:rgba(84,223,194,.62);box-shadow:0 16px 36px rgba(0,0,0,.2)}
+.filter-panel{border-radius:18px}
+.search-wrap,.filter-controls select,.order-form input,.order-form select,.order-form textarea{border-color:#344967}
+.search-wrap:focus-within,.filter-controls select:focus,.order-form input:focus,.order-form select:focus,.order-form textarea:focus{border-color:var(--mint);box-shadow:0 0 0 3px rgba(84,223,194,.1)}
+.btn{background:linear-gradient(115deg,#54dfc2,#65bdf4);box-shadow:0 8px 22px rgba(64,190,190,.16)}
+.btn.alt{border-color:#4b6688;color:#dce8f8}
+.contact,.telegram-card{border-radius:22px}
+footer{color:#9eacc2}
+a{ text-underline-offset:4px }
+button,input,select,textarea{font:inherit}
+button:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+@media(max-width:820px){
+ .hero{grid-template-columns:1fr;padding-top:42px}
+ .hero-visual{max-width:650px;width:100%;margin:0 auto}
+ nav{align-items:flex-start}
+ .nav-links{gap:8px 15px}
+}
+@media(max-width:680px){
+ nav{gap:12px;padding:14px 0}
+ .nav-links{width:100%;gap:5px 13px}
+ .nav-links a{font-size:.82rem;padding:6px 0}
+ .brand-mark{width:40px;height:40px}
+ .brand-copy>b{font-size:1.02rem}
+ .hero{padding:34px 0 36px;gap:24px}
+ .hero h1{font-size:clamp(2.35rem,11vw,3.3rem);letter-spacing:-1.2px}
+ .hero .lead{font-size:1rem}
+ .visual-main{height:245px}
+ .visual-pair .photo-tile{height:96px}
+ .grid,.steps{grid-template-columns:1fr}
+ .contact{align-items:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+</style>
+
 </head><body>
 <a class="skip-link" href="#top">मुख्य सामग्री पर जाएँ</a>
 <header class="wrap"><nav><a class="brand brand-lockup" href="#top" aria-label="Prime Digital Services Home"><svg class="brand-mark" viewBox="0 0 100 100" role="img" aria-label="Prime P logo"><defs><linearGradient id="primeGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0ea5e9"/><stop offset=".52" stop-color="#6366f1"/><stop offset="1" stop-color="#d946ef"/></linearGradient></defs><path d="M50 5 91 27v34c0 19-16 29-41 39C25 90 9 80 9 61V27z" fill="url(#primeGradient)"/><path d="M32 72V28h23c15 0 23 8 23 21S70 70 55 70H44v2zm12-14h10c8 0 12-3 12-9s-4-9-12-9H44z" fill="#fff"/></svg><span class="brand-copy"><b>PRIME</b><span>DIGITAL SERVICES</span><small>SMART DIGITAL SOLUTIONS</small></span></a><div class="nav-links"><a href="#services">Services</a><a href="#account">Account</a><a href="#about">About</a><a href="#support">Support</a><a href="#telegram">Telegram</a><a href="#reviews">Reviews</a></div></nav></header>
