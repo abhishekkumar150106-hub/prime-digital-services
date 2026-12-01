@@ -60,6 +60,45 @@ if (checkerMissing.length) failures.push("Writing checker controls missing: " + 
 else report.push("Writing checker required controls found");
 if (!html.includes('href="./writing-checker.html"')) failures.push("Homepage writing checker link missing");
 else report.push("Homepage writing checker link found");
+
+if (checkerScripts.length === 1 && checkerSyntaxErrors === 0) {
+  const elements = new Map();
+  class MockElement {
+    constructor(id) { this.id = id; this.value = ""; this.textContent = ""; this.innerHTML = ""; this.handlers = {}; }
+    addEventListener(type, callback) { this.handlers[type] = callback; }
+    focus() {}
+  }
+  for (const id of checkerRequired) elements.set(id, new MockElement(id));
+  let copiedText = null;
+  const sandbox = {
+    document: { getElementById: (id) => elements.get(id) || null },
+    navigator: { clipboard: { writeText: async (value) => { copiedText = value; } } },
+    setTimeout: (fn) => { fn(); },
+    console
+  };
+  try {
+    vm.runInNewContext(checkerScripts[0][2], sandbox, { timeout: 1000 });
+    const input = elements.get("sourceText");
+    input.value = "teh teh  test , i";
+    input.handlers.input();
+    if (!elements.get("count").textContent.startsWith(String(input.value.length))) throw new Error("Character count did not update");
+    elements.get("checkBtn").handlers.click();
+    const output = elements.get("results").innerHTML;
+    if (!output.includes("Possible spelling / phrase") || !output.includes("Repeated word") || !output.includes("Extra spaces")) throw new Error("Expected spelling, repeated-word, and spacing suggestions were not rendered");
+    const fixMatch = output.match(/data-fix="(\\d+)">इस सुधार को लागू करें/);
+    if (!fixMatch) throw new Error("No applicable correction button was rendered");
+    elements.get("results").handlers.click({ target: { closest: () => ({ dataset: { fix: fixMatch[1] } }) } });
+    if (!input.value.includes("the the")) throw new Error("Applying the spelling suggestion did not update the input");
+    elements.get("copyBtn").handlers.click();
+    await Promise.resolve();
+    if (copiedText !== input.value) throw new Error("Copy action did not send the current text to clipboard");
+    elements.get("clearBtn").handlers.click();
+    if (input.value !== "") throw new Error("Clear action did not empty the input");
+    report.push("Writing checker interaction smoke test: count, checks, apply fix, copy and clear passed");
+  } catch (error) {
+    failures.push("Writing checker interaction smoke test: " + error.message);
+  }
+}
 for (const line of report) console.log(`PASS  ${line}`);
 for (const line of failures) console.error(`FAIL  ${line}`);
 if (failures.length) process.exitCode = 1;
