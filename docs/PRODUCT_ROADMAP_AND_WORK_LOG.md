@@ -60,17 +60,19 @@ These proposals conflict in places (for example, ₹1 = 1 Diamond versus ₹20 =
 5. Run `node scripts/audit-site.mjs`, then test account flows, wallet reads, admin credits, order submission, and mobile layout. Static QA does not replace authenticated backend tests.
 6. Fix only confirmed defects and preserve working site features.
 7. Keep the repository and app in development/review. **Do not publish, deploy, or make the site public without the owner's explicit approval.** Do not spend paid credits or upgrade any service.
+8. Continue all source-code work from this GitHub repository. Do not assign new work to Lovable or rely on its private preview link.
 
 ## Work history / responsibilities
 
 | Worker / tool | Responsibility | Current evidence / status |
 |---|---|---|
 | ChatGPT | Central Manager: inspect code, plan changes, review security, coordinate tasks, and report verified outcomes | Active in this work session |
-| GitHub | Source repository, code review, documentation, and version history | Repository access confirmed; this roadmap is being recorded here |
+| GitHub | Source repository, code review, documentation, and version history | Repository access confirmed; this roadmap is maintained here |
 | Apper | Visual app builder / app workspace | Daily free-message limit was reached on 2026-12-01; no paid upgrade authorized |
 | Canva | Design assets when a concrete design task is assigned | Availability/connection must be checked before assigning work |
-| Lovable | Optional app builder only if free credits are actually available and use is approved | Inactive; no paid usage |
+| Lovable | None for this project | **Removed from the active worker lineup by owner instruction. Do not use or assign work. Existing Lovable project is left untouched as an archive; no deletion or publishing performed.** |
 
 ## Change log
 
 - 2026-12-01: Inspected README and relevant sections of `index.html`. Confirmed partial Diamond Wallet UI and manual admin credit flow; confirmed visible chatbot UI; Pay Later implementation not found in inspected page code. Recorded roadmap and verification requirements.
+- 2026-12-01: Per owner instruction, removed Lovable from active project work. Future development is to continue from the GitHub repository; the old Lovable project was not deleted or published.
