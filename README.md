@@ -36,3 +36,15 @@ Open `index.html` in a modern browser to review the static interface. With Node.
 3. Test all mini tools and the mobile layout in a real browser.
 4. Fix confirmed defects without removing working features.
 5. Keep the project private; deployment requires the owner's explicit approval.
+
+## Optional Claude AI for Prime Assist
+
+Prime Assist can call Anthropic Claude through the Netlify function at `/.netlify/functions/prime-assist`. The browser never receives the Anthropic API key. Until the owner explicitly enables it, the function returns a disabled response and the existing local help replies continue to work.
+
+To enable Claude later, add these environment variables in the Netlify site settings (never commit them to GitHub or put them in `index.html`):
+
+- `PRIME_ASSIST_AI_ENABLED=true`
+- `ANTHROPIC_API_KEY` — the private key from the Anthropic account.
+- `ANTHROPIC_MODEL` — an Anthropic model ID available to that account.
+
+Then trigger a new Netlify deploy. Anthropic API usage may incur charges; keep the feature disabled until the owner has reviewed pricing and deliberately enabled it. The chatbot does not access customer accounts, orders, payments, or wallet records, and must not claim to verify them.
