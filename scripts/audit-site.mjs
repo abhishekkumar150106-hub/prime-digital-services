@@ -85,7 +85,7 @@ if (checkerScripts.length === 1 && checkerSyntaxErrors === 0) {
     elements.get("checkBtn").handlers.click();
     const output = elements.get("results").innerHTML;
     if (!output.includes("Possible spelling / phrase") || !output.includes("Repeated word") || !output.includes("Extra spaces")) throw new Error("Expected spelling, repeated-word, and spacing suggestions were not rendered");
-    const fixMatch = output.match(/data-fix="(\\d+)">इस सुधार को लागू करें/);
+    const fixMatch = output.match(/data-fix="(\d+)">इस सुधार को लागू करें/);
     if (!fixMatch) throw new Error("No applicable correction button was rendered");
     elements.get("results").handlers.click({ target: { closest: () => ({ dataset: { fix: fixMatch[1] } }) } });
     if (!input.value.includes("the the")) throw new Error("Applying the spelling suggestion did not update the input");
