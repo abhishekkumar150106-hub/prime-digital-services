@@ -817,7 +817,7 @@ applyFilters();
    isAdmin=data===true&&!error;
    if(error)status('pdsAdminStatus','Admin की अनुमति जाँच नहीं हो सकी। Supabase policy/function जाँचें।');
    adminArea.hidden=!isAdmin;adminSetup.hidden=isAdmin;document.getElementById('admin').hidden=!currentUser;
-   status('pdsAdminStatus',isAdmin?'Admin सत्यापित। Dashboard उपलब्ध है।': 'यह अकाउंट अभी Admin नहीं है। अपने अकाउंट को Admin बनाने के लिए नीचे दिए निर्देश अपनाएँ।');
+   if(error)status('pdsAdminStatus','Admin की अनुमति जाँच नहीं हो सकी। Supabase policy/function जाँचें।');else status('pdsAdminStatus',isAdmin?'Admin सत्यापित। Dashboard उपलब्ध है।':'यह अकाउंट अभी Admin नहीं है। अपने अकाउंट को Admin बनाने के लिए नीचे दिए निर्देश अपनाएँ।');
    if(isAdmin)loadAdmin();
  }
  async function syncSession(){
