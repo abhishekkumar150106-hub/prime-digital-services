@@ -25,9 +25,9 @@ This repository is for private development and review. **Do not publish or deplo
 - Do not add service-role keys, passwords, private tokens, or other secrets to client-side files.
 - No payment gateway or automatic delivery workflow is claimed as implemented.
 
-## Local review
+## Local review and static QA
 
-Open `index.html` in a modern browser to review the static interface. Backend features require internet access and the configured Supabase project.
+Open `index.html` in a modern browser to review the static interface. With Node.js 20+ installed, run `node scripts/audit-site.mjs` to check inline JavaScript syntax, duplicate HTML IDs, broken in-page links, and required page sections. Backend features require internet access and the configured Supabase project.
 
 ## Next development priorities
 
