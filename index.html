@@ -297,6 +297,16 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offse
     <div class="tool-actions"><button class="btn alt" type="button" id="photoRotate">90° Rotate</button><button class="btn" type="button" id="photoDownload">JPG डाउनलोड करें</button></div><canvas id="photoCanvas" class="tool-canvas" hidden></canvas><p class="tool-status" id="photoStatus"></p>
   </div>
 
+  <div class="tool-panel" id="textCleanerTool" style="display:block;position:relative;margin:24px 0" aria-labelledby="textCleanerTitle">
+    <div class="tool-panel-top"><div><h3 id="textCleanerTitle">✍️ Quick Text Cleaner</h3><p>Extra spaces और अनावश्यक line breaks साफ करें। आपका text इसी browser में process होता है; यह grammar correction tool नहीं है।</p></div></div>
+    <label for="textCleanerInput">अपना टेक्स्ट लिखें या paste करें</label>
+    <textarea id="textCleanerInput" rows="5" maxlength="20000" placeholder="यहाँ अपना text paste करें…"></textarea>
+    <div class="tool-actions"><button class="btn" type="button" id="textCleanerRun">टेक्स्ट साफ़ करें</button><button class="btn alt" type="button" id="textCleanerCopy" disabled>कॉपी करें</button></div>
+    <label for="textCleanerOutput">साफ़ किया हुआ टेक्स्ट</label>
+    <textarea id="textCleanerOutput" rows="5" readonly placeholder="आपका साफ़ टेक्स्ट यहाँ दिखेगा"></textarea>
+    <p class="tool-status" id="textCleanerStatus" role="status" aria-live="polite">Text डालकर बटन दबाएँ।</p>
+  </div>
+
   <div class="tools-head" style="margin-top:30px"><span class="tag">50 FREE MINI APPS</span><h2>Mini Apps Studio</h2><p class="muted">50 lightweight app-style utilities. Search, filter and open each mini app below. Text processing runs locally in your browser.</p></div>
   <div class="mini-app-toolbar" aria-label="Mini app controls">
     <label class="mini-app-search">⌕ <input id="miniAppSearch" type="search" placeholder="Search mini apps…" aria-label="Search mini apps"></label>
@@ -1189,6 +1199,19 @@ applyFilters();
   } catch(e){status.textContent='Please check the input: '+e.message;output.value='';}
  }));
  document.querySelectorAll('[data-new-copy]').forEach(b=>b.addEventListener('click',async()=>{const out=$(b.dataset.newCopy+'Output');if(!out.value)return;try{await navigator.clipboard.writeText(out.value);$(b.dataset.newCopy+'Status').textContent='Copied to clipboard.';}catch(e){out.select();document.execCommand('copy');$(b.dataset.newCopy+'Status').textContent='Copied.';}}));
+ const cleanerInput=$('textCleanerInput'),cleanerOutput=$('textCleanerOutput'),cleanerStatus=$('textCleanerStatus'),cleanerCopy=$('textCleanerCopy');
+ const cleanerRun=$('textCleanerRun');
+ if(cleanerRun)cleanerRun.addEventListener('click',()=>{
+   const source=cleanerInput?.value||'';
+   if(!source.trim()){cleanerStatus.textContent='पहले कुछ text लिखें।';cleanerOutput.value='';cleanerCopy.disabled=true;return;}
+   const cleaned=source.replace(/\\r\\n?/g,'\\n').split('\\n').map(line=>line.replace(/[\\t ]+/g,' ').trim()).join('\\n').replace(/\\n{3,}/g,'\\n\\n').replace(/\\s+([,.;:!?])/g,'$1');
+   cleanerOutput.value=cleaned;cleanerCopy.disabled=false;cleanerStatus.textContent='Text साफ़ हो गया। कृपया output एक बार जाँच लें।';
+ });
+ if(cleanerCopy)cleanerCopy.addEventListener('click',async()=>{
+   if(!cleanerOutput?.value)return;
+   try{await navigator.clipboard.writeText(cleanerOutput.value);cleanerStatus.textContent='साफ़ किया हुआ text copy हो गया।';}
+   catch(e){cleanerOutput.select();document.execCommand('copy');cleanerStatus.textContent='Text copy हो गया।';}
+ });
  const search=$('miniAppSearch'),grid=$('miniAppGrid'),count=$('miniAppCount');let category='all';
  function filter(){if(!grid)return;let shown=0;grid.querySelectorAll('button[data-app-category]').forEach(b=>{const ok=(category==='all'||b.dataset.appCategory===category)&&b.textContent.toLowerCase().includes((search?.value||'').toLowerCase());b.hidden=!ok;if(ok)shown++;});if(count)count.textContent=shown+' apps available';}
  document.querySelectorAll('[data-app-filter]').forEach(b=>b.addEventListener('click',()=>{category=b.dataset.appFilter;document.querySelectorAll('[data-app-filter]').forEach(x=>x.classList.toggle('active',x===b));filter();}));
