@@ -607,7 +607,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offse
 <div class="empty-state" id="emptyState" hidden><b>यह सेवा नहीं मिली।</b><span>दूसरा नाम या कैटेगरी चुनकर देखें।</span></div><p class="price-note">हर सेवा के साथ उसकी कीमत दी गई है। कीमत उसी काम और सीमा के लिए लागू है जो सेवा में लिखा है। Printing / delivery का शुल्क, जहाँ लागू हो, अलग होगा।</p></section>
 
 <section class="wrap" id="account"><div class="order-box"><h2>आपका अकाउंट</h2><p class="muted">अकाउंट से आप अपने पुराने ऑर्डर और उनकी स्थिति देख सकते हैं। Email से अकाउंट बनाएँ या उपलब्ध सोशल लॉगिन का उपयोग करें।</p><div class="wide" style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0"><button class="btn" type="button" id="pdsGoogleLogin">Google से जारी रखें</button><button class="btn alt" type="button" id="pdsFacebookLogin">Facebook से जारी रखें</button></div><form id="pdsAuthForm" class="order-form"><label>Email<input id="pdsEmail" type="email" required autocomplete="email" placeholder="आपका Email"></label><label>Password<input id="pdsPassword" type="password" minlength="8" required autocomplete="current-password" placeholder="कम से कम 8 अक्षर"></label><div class="wide" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit">Login करें</button><button class="btn alt" type="button" id="pdsSignup">नया अकाउंट बनाएँ</button><button class="btn alt" type="button" id="pdsResetPassword">Password भूल गए?</button><button class="btn alt" type="button" id="pdsLogout" hidden>Logout</button></div></form><div id="pdsRecoveryArea" hidden class="wide"><label>नया Password<input id="pdsNewPassword" type="password" minlength="8" autocomplete="new-password" placeholder="कम से कम 8 अक्षर"></label><button class="btn" type="button" id="pdsSavePassword">नया Password सुरक्षित करें</button></div>
-<p id="pdsAuthStatus" class="order-status" role="status" aria-live="polite"></p><div id="pdsAccountArea" hidden><div class="admin-order" style="margin:14px 0"><strong>💎 आपका Diamond Wallet</strong><p id="pdsMyDiamondBalance" aria-live="polite">Balance लोड हो रहा है…</p><p class="muted">शुरुआती ऑफर: ₹20 में 300 Diamonds। उदाहरण: 1 पेज = 10 Diamonds; यानी 300 Diamonds में 30 पेज तक। हर सेवा की सीमा और काम की शर्तें अलग हो सकती हैं। Diamonds अभी भुगतान जाँच के बाद Admin द्वारा manually add किए जाते हैं।</p></div><h3>आपके ऑर्डर</h3><div id="pdsMyOrders" class="muted">Login करने के बाद ऑर्डर यहाँ दिखेंगे।</div><section class="wrap" id="support" aria-label="Customer Support"><div class="support-compact"><h3>Customer Support</h3><p class="muted">किसी काम, ऑर्डर या भुगतान में मदद चाहिए? Prime Assist से पूछें या हमारी टीम से संपर्क करें।</p><button class="btn" type="button" id="supportTelegramButton">Telegram Support</button> <a class="btn alt" href="https://www.instagram.com/u5ernmm/" target="_blank" rel="noopener noreferrer">Instagram Support</a><button class="agent-launch" id="agentLaunch" type="button" aria-label="Abhishek chatbot kholen">✦ Abhishek Chatbot</button>
+<p id="pdsAuthStatus" class="order-status" role="status" aria-live="polite"></p><div id="pdsAccountArea" hidden><div class="admin-order" style="margin:14px 0"><strong>💎 आपका Diamond Wallet</strong><p id="pdsMyDiamondBalance" aria-live="polite">Balance लोड हो रहा है…</p><p class="muted">शुरुआती ऑफर: ₹20 में 300 Diamonds। उदाहरण: 1 पेज = 10 Diamonds; यानी 300 Diamonds में 30 पेज तक। हर सेवा की सीमा और काम की शर्तें अलग हो सकती हैं। Diamonds अभी भुगतान जाँच के बाद Admin द्वारा manually add किए जाते हैं।</p></div><h3>Diamond Transaction History</h3><div id="pdsMyDiamondHistory" class="muted" aria-live="polite">Login करने के बाद आपकी Diamond history यहाँ दिखेगी।</div>
+<h3>आपके ऑर्डर</h3><div id="pdsMyOrders" class="muted">Login करने के बाद ऑर्डर यहाँ दिखेंगे।</div><section class="wrap" id="support" aria-label="Customer Support"><div class="support-compact"><h3>Customer Support</h3><p class="muted">किसी काम, ऑर्डर या भुगतान में मदद चाहिए? Prime Assist से पूछें या हमारी टीम से संपर्क करें।</p><button class="btn" type="button" id="supportTelegramButton">Telegram Support</button> <a class="btn alt" href="https://www.instagram.com/u5ernmm/" target="_blank" rel="noopener noreferrer">Instagram Support</a><button class="agent-launch" id="agentLaunch" type="button" aria-label="Abhishek chatbot kholen">✦ Abhishek Chatbot</button>
 <section class="agent-card" id="agentCard" aria-label="Abhishek customer support chatbot" hidden>
  <div class="agent-head"><div class="agent-avatar">A</div><div><strong>Abhishek Chatbot</strong><small>Prime Digital Services सहायता</small></div><button class="agent-close" id="agentClose" type="button" aria-label="Band karein">✕</button></div>
  <div class="agent-body"><div class="agent-messages" id="agentMessages" aria-live="polite"><div class="agent-msg bot">नमस्ते! 👋 मैं Abhishek Chatbot हूँ, Prime Digital Services का सहायता सहायक। आप सर्विस चुनने, कीमत समझने और ऑर्डर करने का तरीका पूछ सकते हैं। ऑर्डर के लिए मैं Telegram QR भी दिखा सकता हूँ। आपको किस चीज़ में मदद चाहिए?</div></div>
@@ -855,6 +856,24 @@ applyFilters();
  const adminSetup=document.getElementById('pdsAdminSetup');
  const safe=(v)=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  async function loadMyWallet(){if(!currentUser)return;const host=document.getElementById('pdsMyDiamondBalance');host.textContent='Diamond balance लोड हो रहा है…';const {data,error}=await db.from('diamond_wallets').select('balance').eq('user_id',currentUser.id).maybeSingle();if(error){host.textContent='Wallet अभी उपलब्ध नहीं है। Admin से संपर्क करें।';return;}host.textContent='उपलब्ध Diamonds: '+(data?.balance??0)+' 💎';}
+ async function loadMyDiamondHistory(){
+   if(!currentUser)return;
+   const host=document.getElementById('pdsMyDiamondHistory');
+   host.textContent='Diamond history लोड हो रही है…';
+   const {data,error}=await db.from('diamond_transactions')
+     .select('amount,transaction_type,note,created_at,balance_after')
+     .eq('user_id',currentUser.id)
+     .order('created_at',{ascending:false})
+     .limit(10);
+   if(error){host.textContent='Diamond history अभी उपलब्ध नहीं है। Database migration या account access की जाँच आवश्यक हो सकती है।';return;}
+   if(!data?.length){host.textContent='अभी कोई Diamond transaction नहीं है।';return;}
+   host.innerHTML=data.map(t=>{
+     const credit=Number(t.amount)>0;
+     const label=t.transaction_type==='admin_credit'?'Admin credit':safe(t.transaction_type);
+     return '<article class="admin-order"><strong>'+(credit?'+':'')+safe(t.amount)+' 💎 · '+label+'</strong><p>Balance after transaction: '+safe(t.balance_after)+' 💎</p>'+(t.note?'<p>'+safe(t.note)+'</p>':'')+'<small>'+safe(new Date(t.created_at).toLocaleString('hi-IN'))+'</small></article>';
+   }).join('');
+ }
+
  async function loadMyOrders(){
    if(!currentUser)return;
    const host=document.getElementById('pdsMyOrders');host.textContent='ऑर्डर लोड हो रहे हैं…';
@@ -875,7 +894,7 @@ applyFilters();
    const {data}=await db.auth.getSession();currentUser=data.session?.user||null;
    authArea.hidden=!currentUser;logout.hidden=!currentUser;
    status('pdsAuthStatus',currentUser?'Login सफल: '+currentUser.email:'अभी Login नहीं है।');
-   if(currentUser){await loadMyOrders();await loadMyWallet();}else{document.getElementById('pdsMyOrders').textContent='Login करने के बाद ऑर्डर यहाँ दिखेंगे।';document.getElementById('pdsMyDiamondBalance').textContent='Login करने के बाद Diamond balance दिखेगा।';}
+   if(currentUser){await loadMyOrders();await loadMyWallet();await loadMyDiamondHistory();}else{document.getElementById('pdsMyOrders').textContent='Login करने के बाद ऑर्डर यहाँ दिखेंगे।';document.getElementById('pdsMyDiamondBalance').textContent='Login करने के बाद Diamond balance दिखेगा।';document.getElementById('pdsMyDiamondHistory').textContent='Login करने के बाद आपकी Diamond history यहाँ दिखेगी।';}
    await checkAdmin();
  }
  authForm.addEventListener('submit',async e=>{e.preventDefault();const email=document.getElementById('pdsEmail').value.trim(),password=document.getElementById('pdsPassword').value;status('pdsAuthStatus','Login हो रहा है…');const {error}=await db.auth.signInWithPassword({email,password});if(error){status('pdsAuthStatus','Login नहीं हुआ: '+error.message);return;}await syncSession();});
