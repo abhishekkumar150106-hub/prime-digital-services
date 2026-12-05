@@ -4,7 +4,7 @@ Hindi-first digital-services website built with plain HTML, CSS, and JavaScript.
 
 ## Development status
 
-This repository is for private development and review. **Do not publish or deploy the website unless the owner explicitly approves it.**
+This repository is currently **public on GitHub** (verified 2026-12-06). It is for development and review; that does not mean the website is deployed. **Do not publish or deploy the website unless the owner explicitly approves it.** Never commit customer data, passwords, API keys, service-role keys, or other secrets. If private repository visibility is desired, the owner must approve and change that GitHub setting.
 
 ## Current implementation in `index.html`
 
