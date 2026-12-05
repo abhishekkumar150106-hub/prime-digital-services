@@ -1,5 +1,42 @@
 # Prime Digital Services — Product Roadmap & Work Log
 
+## Verified status — 2026-12-06
+
+Repository: `abhishekkumar150106-hub/prime-digital-services`  
+Default branch: `main`  
+Latest verified main commit: `c0a2a062e8a9fa50ceb5bda0a60777f0975ef1f6`  
+Repository visibility: **Public on GitHub**. The website itself has not been approved for public release.
+
+### Completed in this session
+- PR #6 merged to `main` as commit `c0a2a062e8a9fa50ceb5bda0a60777f0975ef1f6`.
+- Fixed the broken inline JavaScript separator, malformed CSS line breaks, Text Cleaner regex escapes, and Telegram header/hero modal wiring.
+- Confirmed the Telegram navigation link now opens the existing order modal and does not navigate to a missing anchor.
+- GitHub Actions `Site quality checks` passed on the merged main commit.
+- PR #5 visual refresh branch was rebased onto the updated main commit. Its static CI run passed; desktop/mobile visual review is still pending.
+- PR #2 Writing Checker feature and its static interaction checks were rebased onto current main. Its new CI run must be checked before merge.
+
+### Current verified open work
+- PR #5 — premium light visual refresh: open draft. Static checks pass on the rebased commit, but no real desktop/mobile browser review has been completed. Do not merge until visual review confirms readability, layout, and existing controls.
+- PR #2 — free Hindi/English Writing Checker: updated to include current main plus the checker page and enhanced audit script. CI was still running at the time of this update; verify the final result before merge.
+- No new public preview URL or deployment has been verified. Do not invent or promise one.
+
+### Prioritized remaining backlog
+1. Complete desktop and mobile visual review of PR #5; correct any contrast, overflow, or control issues before merge.
+2. Verify PR #2 CI result and review the Writing Checker page on desktop/mobile before merge.
+3. Test sign-up, login, logout, order submission, order history, reviews, and admin status updates in a real browser with authorized test accounts.
+4. Verify the live Supabase schema, RLS policies, RPC authorization, and migration state. Repository files alone do not prove live database configuration.
+5. Add customer-visible Diamond transaction history and safe debit/purchase/refund flows only after server-side ledger, authorization, idempotency, and payment verification are proven.
+6. Pay Later is **not implemented** in the inspected website flow. Do not build or activate it until the owner approves a single policy for eligibility, limits, repayment, overdue handling, and compliance.
+7. Prime Assist's optional Claude proxy remains disabled unless Netlify environment variables explicitly enable it. It cannot access customer accounts, orders, payments, or wallet records.
+8. Verify Netlify connection, environment settings, and preview/deployment status without deploying or exposing secrets.
+9. Confirm whether the owner wants the GitHub repository made private. It is currently public; do not change visibility without explicit approval.
+
+### Owner decisions still required
+- Confirm the final Diamonds conversion rate, pack pricing, and per-service/per-page charges; existing proposals conflict.
+- Confirm whether to proceed with Pay Later and, if so, approve its policy before implementation.
+- Confirm whether to change GitHub repository visibility from public to private.
+- Approve any eventual public deployment separately after all QA is complete.
+
 Last reviewed: 2026-12-01
 
 ## Verified repository state
