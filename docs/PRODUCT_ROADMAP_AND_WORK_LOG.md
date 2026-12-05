@@ -4,40 +4,40 @@
 
 Repository: `abhishekkumar150106-hub/prime-digital-services`  
 Default branch: `main`  
-Latest verified main commit: `a9ac14edde393490a89a7b8304a778bd84177eb1`  
-Repository visibility: **Public on GitHub**. The website itself has not been approved for public release.
+Latest verified main commit: `a38ef82ce928f7d4f46ae9b4e619dab0c97967f6`  
+Repository visibility: **Public on GitHub**. Website deployment is not approved and no current preview URL has been verified.
 
-### Completed in this session
-- PR #6 merged to `main` as commit `c0a2a062e8a9fa50ceb5bda0a60777f0975ef1f6`.
-- Fixed the broken inline JavaScript separator, malformed CSS line breaks, Text Cleaner regex escapes, and Telegram header/hero modal wiring.
-- Confirmed the Telegram navigation link now opens the existing order modal and does not navigate to a missing anchor.
-- GitHub Actions `Site quality checks` passed on the merged main commit.
-- PR #5 visual refresh branch was rebased onto the main commit that includes the Writing Checker. The new static CI run is in progress; desktop/mobile visual review is still pending.
-- PR #2 Writing Checker feature and its static interaction checks were rebased onto current main. Its new CI run must be checked before merge.
+### Completed and merged
+- PR #6 — repaired the broken inline JavaScript/CSS, Text Cleaner escaping, and Telegram modal links.
+- PR #2 — added the browser-based Hindi/English Writing Checker. This is rule-based, not a full AI grammar service.
+- PR #7 — clarified project governance: ChatGPT is Central Manager; Claude is read-only auditor unless the owner explicitly delegates a task. Corrected the README's repository visibility statement.
+- PR #8 and PR #12 — improved Diamond admin-credit idempotency. The pending request ID is persisted for same-tab retries using a hashed payload fingerprint, and cleared after confirmed success so a later intentional credit can proceed.
+- PR #11 — added customer-facing latest-10 Diamond transaction history, scoped to the signed-in user's ledger rows, and removed unapproved ₹20/300 Diamonds and 10 Diamonds/page pricing from customer copy.
+- Static GitHub Actions checks passed on the merged commits above.
 
-### Current verified open work
-- PR #5 — premium light visual refresh: open draft. Static checks passed on the first rebase; a further CI run after the Writing Checker merge is in progress. No real desktop/mobile browser review has been completed. Do not merge until visual review confirms readability, layout, and existing controls.
-- PR #2 — free Hindi/English Writing Checker: merged as `a9ac14edde393490a89a7b8304a778bd84177eb1` after its static interaction test passed. The tool is rule-based and runs locally in the browser; it is not a full AI grammar service.
-- No new public preview URL or deployment has been verified. Do not invent or promise one.
+### Current open work
+- PR #14 — premium light visual refresh rebased onto the latest main. Static CI is pending. It remains a draft because real browser preview and desktop/mobile visual review have not been completed.
+- Claude's independent audit is expected from the owner; no Claude audit report has yet been verified in this repository.
 
-### Prioritized remaining backlog
-1. Complete desktop and mobile visual review of PR #5; correct any contrast, overflow, or control issues before merge.
-2. Verify PR #2 CI result and review the Writing Checker page on desktop/mobile before merge.
-3. Test sign-up, login, logout, order submission, order history, reviews, and admin status updates in a real browser with authorized test accounts.
-4. Verify the live Supabase schema, RLS policies, RPC authorization, and migration state. Repository files alone do not prove live database configuration.
-5. Add customer-visible Diamond transaction history and safe debit/purchase/refund flows only after server-side ledger, authorization, idempotency, and payment verification are proven.
-6. Pay Later is **not implemented** in the inspected website flow. Do not build or activate it until the owner approves a single policy for eligibility, limits, repayment, overdue handling, and compliance.
-7. Prime Assist's optional Claude proxy remains disabled unless Netlify environment variables explicitly enable it. It cannot access customer accounts, orders, payments, or wallet records.
-8. Verify Netlify connection, environment settings, and preview/deployment status without deploying or exposing secrets.
-9. Confirm whether the owner wants the GitHub repository made private. It is currently public; do not change visibility without explicit approval.
+### Remaining backlog (priority order)
+1. Obtain a real non-production preview and complete desktop/mobile visual QA for PR #14 before merging.
+2. Verify Supabase migrations are applied in the actual project, then test customer ledger RLS and admin credit RPC with authorized test accounts.
+3. Test registration, login, password reset, logout, order submission/history, review moderation, and admin order status updates in a real browser.
+4. Verify Netlify integration, environment variables, and preview status without deploying or exposing secrets.
+5. Review Prime Assist behavior and ensure it never claims to check account/order/payment data without a trusted authorized backend lookup. The optional Claude proxy must remain disabled unless the owner approves paid API use.
+6. Pay Later is **not implemented**. Keep it separate from Diamonds and do not implement or activate it until the owner approves eligibility, credit limits, repayment terms, overdue handling, and compliance requirements.
+7. Confirm final Diamond conversion and service pricing before displaying or collecting payment. Current unapproved proposed figures have been removed from customer-facing copy.
+8. Confirm whether the owner wants GitHub repository visibility changed from public to private. Do not change this setting without explicit approval.
+9. Public deployment remains blocked pending full QA and explicit owner approval.
 
-### Owner decisions still required
-- Confirm the final Diamonds conversion rate, pack pricing, and per-service/per-page charges; existing proposals conflict.
-- Confirm whether to proceed with Pay Later and, if so, approve its policy before implementation.
-- Confirm whether to change GitHub repository visibility from public to private.
-- Approve any eventual public deployment separately after all QA is complete.
+### Security and release constraints
+- Never deploy/publish without the owner's explicit approval.
+- Never spend paid credits or enable paid API usage without approval.
+- Never run live database migrations or destructive data changes without approval.
+- Never collect photos, location, or personal data secretly; collection must be disclosed and consent-based.
+- Never expose secrets, customer credentials, or service-role keys in browser code or GitHub.
 
-Last reviewed: 2026-12-01
+Last reviewed: 2026-12-06
 
 ## Verified repository state
 
