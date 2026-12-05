@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080f1d"><meta name="description" content="Free Hindi and English writing checker."><title>Free Writing Checker | Prime Digital Services</title>
+<style>
+:root{color-scheme:dark;--bg:#080f1d;--panel:#111d32;--text:#f4f7ff;--muted:#aab8ce;--mint:#54dfc2;--line:#293b57;--blue:#5bc8f5}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 5%,#306f9b33,transparent 36%),linear-gradient(145deg,#080f1d,#0c1930 55%,#080f1d);color:var(--text);font:16px/1.65 Arial,"Noto Sans Devanagari",sans-serif}.wrap{width:min(920px,92%);margin:auto}header{padding:22px 0;border-bottom:1px solid #ffffff18}.brand{color:var(--text);text-decoration:none;font-weight:900;letter-spacing:1.3px}.brand span{color:var(--mint)}main{padding:44px 0 60px}h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.12;margin:12px 0}.intro,.muted{color:var(--muted)}.panel{margin-top:24px;padding:clamp(16px,3vw,26px);border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#15243a,#101a2d);box-shadow:0 18px 50px #0003}label{display:block;font-weight:700;margin-bottom:8px}textarea{display:block;width:100%;min-height:220px;padding:15px;border:1px solid #3a5272;border-radius:13px;background:#091426;color:var(--text);font:inherit;resize:vertical}textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offset:3px}.meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:8px 0 14px;color:var(--muted);font-size:.85rem}.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:0;border-radius:11px;padding:12px 18px;background:linear-gradient(110deg,#54dfc2,#65bdf4);color:#07151a;font:inherit;font-weight:800;cursor:pointer}.btn.secondary{background:#172943;color:var(--text);border:1px solid #405875}.result{margin-top:22px}.result h2{font-size:1.25rem}.status{padding:12px 14px;border-radius:11px;background:#ffffff0a;color:var(--muted)}.issue{padding:13px 14px;margin:10px 0;border:1px solid var(--line);border-radius:12px;background:#0b1628}.issue strong{display:block}.issue p{margin:5px 0;color:var(--muted);font-size:.92rem}.issue button{margin-top:8px;padding:7px 11px;border:1px solid #42617b;border-radius:9px;background:#14243a;color:var(--mint);cursor:pointer}.good{color:var(--mint)}.notice{margin-top:18px;padding:13px 15px;border-left:3px solid var(--blue);background:#ffffff08;border-radius:0 10px 10px 0;color:var(--muted);font-size:.9rem}footer{padding:20px 0;border-top:1px solid #ffffff18;color:var(--muted);font-size:.85rem}footer a{color:var(--mint)}@media(max-width:560px){main{padding-top:30px}.actions .btn{flex:1}}
+</style></head><body>
+<header><div class="wrap"><a class="brand" href="./index.html">PRIME <span>DIGITAL SERVICES</span></a></div></header>
+<main class="wrap"><p class="good"><strong>FREE • PRIVATE • NO SIGN-UP</strong></p><h1>Writing Checker</h1><p class="intro">अपने English या Hindi text में कुछ आम spelling, spacing और punctuation की गलतियाँ जाँचें। Text आपके browser में ही रहता है।</p>
+<section class="panel" aria-labelledby="inputTitle"><label id="inputTitle" for="sourceText">अपना text यहाँ लिखें या paste करें</label><textarea id="sourceText" maxlength="20000" placeholder="Type or paste your text here…"></textarea><div class="meta"><span id="count">0 / 20,000 characters</span><span>Hindi + English basic checks</span></div>
+<div class="actions"><button class="btn" id="checkBtn" type="button">Check writing</button><button class="btn secondary" id="clearBtn" type="button">Clear</button><button class="btn secondary" id="copyBtn" type="button">Copy text</button></div>
+<div class="result" id="results" aria-live="polite"><div class="status">Text डालकर “Check writing” दबाएँ।</div></div>
+<div class="notice"><strong>सीमा:</strong> यह शुरुआती rule-based checker है। यह हर grammar mistake नहीं पकड़ता और AI/human proofreading का विकल्प नहीं है। कोई API, account या paid service इस्तेमाल नहीं होती।</div></section></main>
+<footer><div class="wrap">Prime Digital Services · <a href="./index.html">मुख्य वेबसाइट</a></div></footer>
+<script>
+(function(){
+ const input=document.getElementById('sourceText'),count=document.getElementById('count'),results=document.getElementById('results');let latest=[];
+ function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+ function update(){count.textContent=input.value.length.toLocaleString()+' / 20,000 characters';}
+ function check(){
+  const text=input.value;latest=[];if(!text.trim()){results.innerHTML='<div class="status">पहले कुछ text लिखें या paste करें।</div>';return;}
+  const add=(title,detail,from,to,all)=>latest.push({title,detail,from,to,all});
+  if(/ {2,}/.test(text))add('Extra spaces','लगातार आए extra spaces हटाएँ।','  ',' ',true);
+  if(/\s+[,.!?;:]/.test(text))add('Punctuation spacing','Comma या full stop से पहले extra space हटाएँ।',' ,',',',true);
+  if(/[!?.,]{3,}/.test(text))add('Repeated punctuation','लगातार कई punctuation marks को कम करें।',null,null,false);
+  if(/\bi\b/.test(text))add('Capital letter','English में अकेले “i” को “I” लिखें।','i','I',true);
+  const words=text.match(/\b[\p{L}']+\b/gu)||[],seen=new Set();
+  for(let i=1;i<words.length;i++){if(words[i].toLowerCase()===words[i-1].toLowerCase()&&!seen.has(words[i].toLowerCase())){add('Repeated word','“'+words[i]+'” लगातार दो बार आया है।',null,null,false);seen.add(words[i].toLowerCase());}}
+  const fixes=[['teh','the'],['recieve','receive'],['definately','definitely'],['seperate','separate'],['occured','occurred'],['wich','which'],['becuase','because'],['adress','address'],['enviroment','environment'],['your welcome',"you're welcome"],['could of','could have'],['should of','should have'],['would of','would have']];
+  for(const pair of fixes){const wrong=pair[0],right=pair[1],re=new RegExp('\\b'+wrong.replace(/[.*+?^$()|[\]\\]/g,'\\$&')+'\\b','i');if(re.test(text))add('Possible spelling / phrase','“'+wrong+'” की जगह “'+right+'” हो सकता है।',wrong,right,true);}
+  if(!/[.!?।॥]$/.test(text.trim()))add('Ending punctuation','अगर यह पूरा वाक्य है, तो अंत में punctuation जोड़ें।',null,null,false);
+  if(!latest.length){results.innerHTML='<div class="status good"><strong>कोई जानी-पहचानी समस्या नहीं मिली।</strong><br>इसका मतलब यह नहीं कि पूरा text grammar-perfect है।</div>';return;}
+  results.innerHTML='<h2>'+latest.length+' संभावित सुझाव</h2><p class="muted">हर सुझाव को देखकर ही लागू करें।</p>'+latest.map((x,i)=>'<article class="issue"><strong>'+esc(x.title)+'</strong><p>'+esc(x.detail)+'</p>'+(x.all?'<button type="button" data-fix="'+i+'">इस सुधार को लागू करें</button>':'<span class="muted">इसे खुद जाँचें।</span>')+'</article>').join('');
+ }
+ results.addEventListener('click',e=>{const b=e.target.closest('[data-fix]');if(!b)return;const x=latest[Number(b.dataset.fix)];if(!x||!x.from)return;const re=new RegExp(x.from.replace(/[.*+?^$()|[\]\\]/g,'\\$&'),'gi');input.value=input.value.replace(re,x.to);update();check();});
+ document.getElementById('checkBtn').addEventListener('click',check);
+ document.getElementById('clearBtn').addEventListener('click',()=>{input.value='';update();results.innerHTML='<div class="status">Text डालकर “Check writing” दबाएँ।</div>';input.focus();});
+ document.getElementById('copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(input.value);document.getElementById('copyBtn').textContent='Copied';setTimeout(()=>document.getElementById('copyBtn').textContent='Copy text',1400);}catch(e){results.innerHTML='<div class="status">Copy सुविधा उपलब्ध नहीं हुई। Text manually select करके copy करें।</div>';}});
+ input.addEventListener('input',update);update();
+})();
+</script></body></html>
