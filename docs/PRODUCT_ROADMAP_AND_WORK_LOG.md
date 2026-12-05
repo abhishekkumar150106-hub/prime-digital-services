@@ -4,7 +4,7 @@
 
 Repository: `abhishekkumar150106-hub/prime-digital-services`  
 Default branch: `main`  
-Latest verified main commit: `c0a2a062e8a9fa50ceb5bda0a60777f0975ef1f6`  
+Latest verified main commit: `a9ac14edde393490a89a7b8304a778bd84177eb1`  
 Repository visibility: **Public on GitHub**. The website itself has not been approved for public release.
 
 ### Completed in this session
@@ -12,12 +12,12 @@ Repository visibility: **Public on GitHub**. The website itself has not been app
 - Fixed the broken inline JavaScript separator, malformed CSS line breaks, Text Cleaner regex escapes, and Telegram header/hero modal wiring.
 - Confirmed the Telegram navigation link now opens the existing order modal and does not navigate to a missing anchor.
 - GitHub Actions `Site quality checks` passed on the merged main commit.
-- PR #5 visual refresh branch was rebased onto the updated main commit. Its static CI run passed; desktop/mobile visual review is still pending.
+- PR #5 visual refresh branch was rebased onto the main commit that includes the Writing Checker. The new static CI run is in progress; desktop/mobile visual review is still pending.
 - PR #2 Writing Checker feature and its static interaction checks were rebased onto current main. Its new CI run must be checked before merge.
 
 ### Current verified open work
-- PR #5 — premium light visual refresh: open draft. Static checks pass on the rebased commit, but no real desktop/mobile browser review has been completed. Do not merge until visual review confirms readability, layout, and existing controls.
-- PR #2 — free Hindi/English Writing Checker: updated to include current main plus the checker page and enhanced audit script. CI was still running at the time of this update; verify the final result before merge.
+- PR #5 — premium light visual refresh: open draft. Static checks passed on the first rebase; a further CI run after the Writing Checker merge is in progress. No real desktop/mobile browser review has been completed. Do not merge until visual review confirms readability, layout, and existing controls.
+- PR #2 — free Hindi/English Writing Checker: merged as `a9ac14edde393490a89a7b8304a778bd84177eb1` after its static interaction test passed. The tool is rule-based and runs locally in the browser; it is not a full AI grammar service.
 - No new public preview URL or deployment has been verified. Do not invent or promise one.
 
 ### Prioritized remaining backlog
