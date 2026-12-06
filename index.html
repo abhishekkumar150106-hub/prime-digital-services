@@ -1046,18 +1046,12 @@ applyFilters();
    const db=getClient(); if(!db) throw Error('Login सिस्टम लोड नहीं हुआ। इंटरनेट कनेक्शन जाँचें।');
    const {data:{session}}=await db.auth.getSession();
    if(session?.user)return {db,user:session.user};
-   const email=prompt('PDF Edit के लिए अपने अकाउंट का Email लिखें:'); if(!email)return null;
-   const password=prompt('अपने अकाउंट का Password लिखें:'); if(!password)return null;
-   let {data,error}=await db.auth.signInWithPassword({email,password});
-   if(error){
-     if(confirm('Login नहीं हुआ। क्या इसी Email से नया अकाउंट बनाना है?')){
-       const signup=await db.auth.signUp({email,password});
-       if(signup.error)throw signup.error;
-       if(!signup.data.session)throw Error('अकाउंट बनाने के लिए Email पर आए confirmation link को खोलें, फिर PDF Edit में Login करें।');
-       data=signup.data;
-     }else throw error;
-   }
-   return {db,user:data.user};
+   const account=document.getElementById('account');
+   const email=document.getElementById('pdsEmail');
+   const status=document.getElementById('pdsAuthStatus');
+   if(status)status.textContent='PDF Edit इस्तेमाल करने से पहले नीचे Account section में Email और Password से Login करें। Login के बाद PDF Edit दोबारा खोलें।';
+   if(account){account.scrollIntoView({behavior:'smooth',block:'center'});if(email)email.focus({preventScroll:true});}
+   return null;
  }
  async function usePdfQuota(user){
    const key='pds_pdf_edits_'+user.id;
