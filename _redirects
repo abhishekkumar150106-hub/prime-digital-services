@@ -1,0 +1,11 @@
+# Keep repository metadata, database migrations and project documentation out of the public site.
+# Netlify serves the static site from the repository root; explicitly deny known private paths.
+ /.git/*   /404.html   404
+ /.github/*   /404.html   404
+ /supabase/*   /404.html   404
+ /scripts/*   /404.html   404
+ /*.md   /404.html   404
+ /*.sql   /404.html   404
+ /netlify.toml   /404.html   404
+ /package.json   /404.html   404
+ /package-lock.json   /404.html   404

@@ -608,16 +608,19 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offse
 
 <section class="wrap" id="account"><div class="order-box"><h2>आपका अकाउंट</h2><p class="muted">अकाउंट से आप अपने पुराने ऑर्डर और उनकी स्थिति देख सकते हैं। Email से अकाउंट बनाएँ या उपलब्ध सोशल लॉगिन का उपयोग करें।</p><div class="wide" style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0"><button class="btn" type="button" id="pdsGoogleLogin">Google से जारी रखें</button><button class="btn alt" type="button" id="pdsFacebookLogin">Facebook से जारी रखें</button></div><form id="pdsAuthForm" class="order-form"><label>Email<input id="pdsEmail" type="email" required autocomplete="email" placeholder="आपका Email"></label><label>Password<input id="pdsPassword" type="password" minlength="8" required autocomplete="current-password" placeholder="कम से कम 8 अक्षर"></label><div class="wide" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit">Login करें</button><button class="btn alt" type="button" id="pdsSignup">नया अकाउंट बनाएँ</button><button class="btn alt" type="button" id="pdsResetPassword">Password भूल गए?</button><button class="btn alt" type="button" id="pdsLogout" hidden>Logout</button></div></form><div id="pdsRecoveryArea" hidden class="wide"><label>नया Password<input id="pdsNewPassword" type="password" minlength="8" autocomplete="new-password" placeholder="कम से कम 8 अक्षर"></label><button class="btn" type="button" id="pdsSavePassword">नया Password सुरक्षित करें</button></div>
 <p id="pdsAuthStatus" class="order-status" role="status" aria-live="polite"></p><div id="pdsAccountArea" hidden><div class="admin-order" style="margin:14px 0"><strong>💎 आपका Diamond Wallet</strong><p id="pdsMyDiamondBalance" aria-live="polite">Balance लोड हो रहा है…</p><p class="muted">Diamonds का final conversion rate और हर service की charge list owner approval के बाद यहाँ दिखाई जाएगी। अभी payment verification के बाद Admin द्वारा Diamonds manually add किए जाते हैं।</p></div><h3>Diamond Transaction History</h3><div id="pdsMyDiamondHistory" class="muted" aria-live="polite">Login करने के बाद आपकी Diamond history यहाँ दिखेगी।</div>
-<h3>आपके ऑर्डर</h3><div id="pdsMyOrders" class="muted">Login करने के बाद ऑर्डर यहाँ दिखेंगे।</div><section class="wrap" id="support" aria-label="Customer Support"><div class="support-compact"><h3>Customer Support</h3><p class="muted">किसी काम, ऑर्डर या भुगतान में मदद चाहिए? Prime Assist से पूछें या हमारी टीम से संपर्क करें।</p><button class="btn" type="button" id="supportTelegramButton">Telegram Support</button> <a class="btn alt" href="https://www.instagram.com/u5ernmm/" target="_blank" rel="noopener noreferrer">Instagram Support</a><button class="agent-launch" id="agentLaunch" type="button" aria-label="Abhishek chatbot kholen">✦ Abhishek Chatbot</button>
+<h3>आपके ऑर्डर</h3><div id="pdsMyOrders" class="muted">Login करने के बाद ऑर्डर यहाँ दिखेंगे।</div>
+
+
+</div>
+
+<section class="wrap" id="support" aria-label="Customer Support"><div class="support-compact"><h3>Customer Support</h3><p class="muted">किसी काम, ऑर्डर या भुगतान में मदद चाहिए? Prime Assist से पूछें या हमारी टीम से संपर्क करें।</p><button class="btn" type="button" id="supportTelegramButton">Telegram Support</button> <a class="btn alt" href="https://www.instagram.com/u5ernmm/" target="_blank" rel="noopener noreferrer">Instagram Support</a><button class="agent-launch" id="agentLaunch" type="button" aria-label="Abhishek chatbot kholen">✦ Abhishek Chatbot</button>
 <section class="agent-card" id="agentCard" aria-label="Abhishek customer support chatbot" hidden>
  <div class="agent-head"><div class="agent-avatar">A</div><div><strong>Abhishek Chatbot</strong><small>Prime Digital Services सहायता</small></div><button class="agent-close" id="agentClose" type="button" aria-label="Band karein">✕</button></div>
  <div class="agent-body"><div class="agent-messages" id="agentMessages" aria-live="polite"><div class="agent-msg bot">नमस्ते! 👋 मैं Abhishek Chatbot हूँ, Prime Digital Services का सहायता सहायक। आप सर्विस चुनने, कीमत समझने और ऑर्डर करने का तरीका पूछ सकते हैं। ऑर्डर के लिए मैं Telegram QR भी दिखा सकता हूँ। आपको किस चीज़ में मदद चाहिए?</div></div>
  <div class="agent-quick"><button type="button" data-ask="ऑर्डर कैसे करें?">ऑर्डर कैसे करें</button><button type="button" data-ask="Telegram QR दिखाओ">Telegram QR</button><button type="button" data-ask="सर्विस की कीमत क्या है?">कीमत</button><button type="button" data-ask="कौन-कौन सी सर्विस मिलती हैं?">सर्विस खोजें</button><button type="button" data-ask="भुगतान में समस्या है">भुगतान सहायता</button></div>
  <form class="agent-compose" id="agentForm"><input id="agentInput" maxlength="300" placeholder="अपना सवाल लिखें..." autocomplete="off" aria-label="अपना सवाल लिखें"><button type="submit">भेजें</button></form>
  <p class="agent-note">मैं वेबसाइट की सेवाओं, दिखाई गई कीमतों और ऑर्डर करने के तरीके में मदद करता हूँ। ऑर्डर देने के लिए Telegram QR दिखा सकता हूँ; QR स्कैन करके ग्राहक खुद Telegram पर संदेश भेजेगा। मैं भुगतान या ऑर्डर की स्थिति अपने आप नहीं जाँच सकता। OTP, UPI PIN या पासवर्ड कभी साझा न करें।</p></div></section></div></section>
-
-
-</div><p class="privacy-note">मोबाइल OTP लॉगिन अभी शामिल नहीं है, क्योंकि SMS भेजने पर शुल्क लग सकता है। अपना Password, OTP या UPI PIN किसी के साथ साझा न करें।</p></div></section>
+<p class="privacy-note">मोबाइल OTP लॉगिन अभी शामिल नहीं है, क्योंकि SMS भेजने पर शुल्क लग सकता है। अपना Password, OTP या UPI PIN किसी के साथ साझा न करें।</p></div></section>
 
 <section class="wrap" id="order"><div class="order-box"><h2>अपनी जरूरत बताएं — ऑर्डर तैयार करें</h2><p class="muted">यहाँ सेवा चुनकर जरूरी जानकारी भरें। चुनी गई सेवा की कीमत नीचे दिखाई जाएगी। सूची से बाहर कोई अतिरिक्त काम होने पर उसे जोड़ने से पहले आपकी अनुमति ली जाएगी। भुगतान वेबसाइट पर ऑनलाइन नहीं लिया जाता।</p><form class="order-form" id="orderForm"><label>आपका नाम<input id="customerName" type="text" maxlength="60" placeholder="अपना नाम (वैकल्पिक)"></label><label>मोबाइल नंबर<input id="customerPhone" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="10 अंकों का मोबाइल नंबर" required></label><label>पहला काम / सेवा<select id="serviceChoice" required><option value="">सेवा चुनें</option><option>Resume Making</option><option>Cover Letter</option><option>Biodata Making</option><option>PDF Merge & Split</option><option>PDF Compress</option><option>Image to PDF</option><option>PDF to Images</option><option>English Typing</option><option>Hindi Typing</option><option>Document Formatting</option><option>Excel Data Entry</option><option>Excel Formatting</option><option>Excel Formulas</option><option>Poster Design</option><option>Festival Greeting</option><option>Social Media Post</option><option>Visiting Card Layout</option><option>ID Photo Sheet</option><option>Notes Formatting</option><option>Free Digital Help</option><option>Photo Resize</option><option>Signature Resize</option><option>Photo Background</option><option>QR Code Making</option><option>Image Text Extraction</option><option>Short Translation</option><option>Message & Email Draft</option><option>Application & Letter</option><option>Monthly Budget Sheet</option><option>Bill / Invoice Format</option><option>Time Table Making</option><option>PowerPoint Slides</option><option>Table Making</option><option>File Conversion</option><option>Scan Cleanup</option></select></label>
 <div class="resume-fields" id="resumeFields" aria-live="polite">
@@ -1043,18 +1046,12 @@ applyFilters();
    const db=getClient(); if(!db) throw Error('Login सिस्टम लोड नहीं हुआ। इंटरनेट कनेक्शन जाँचें।');
    const {data:{session}}=await db.auth.getSession();
    if(session?.user)return {db,user:session.user};
-   const email=prompt('PDF Edit के लिए अपने अकाउंट का Email लिखें:'); if(!email)return null;
-   const password=prompt('अपने अकाउंट का Password लिखें:'); if(!password)return null;
-   let {data,error}=await db.auth.signInWithPassword({email,password});
-   if(error){
-     if(confirm('Login नहीं हुआ। क्या इसी Email से नया अकाउंट बनाना है?')){
-       const signup=await db.auth.signUp({email,password});
-       if(signup.error)throw signup.error;
-       if(!signup.data.session)throw Error('अकाउंट बनाने के लिए Email पर आए confirmation link को खोलें, फिर PDF Edit में Login करें।');
-       data=signup.data;
-     }else throw error;
-   }
-   return {db,user:data.user};
+   const account=document.getElementById('account');
+   const email=document.getElementById('pdsEmail');
+   const status=document.getElementById('pdsAuthStatus');
+   if(status)status.textContent='PDF Edit इस्तेमाल करने से पहले नीचे Account section में Email और Password से Login करें। Login के बाद PDF Edit दोबारा खोलें।';
+   if(account){account.scrollIntoView({behavior:'smooth',block:'center'});if(email)email.focus({preventScroll:true});}
+   return null;
  }
  async function usePdfQuota(user){
    const key='pds_pdf_edits_'+user.id;
