@@ -1,5 +1,6 @@
 [build]
-  publish = "."
+  command = "mkdir -p dist && cp index.html writing-checker.html _headers _redirects dist/"
+  publish = "dist"
   functions = "netlify/functions"
 
 [functions]
